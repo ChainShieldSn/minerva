@@ -1,0 +1,16 @@
+# Root ignores; each package keeps its own .gitignore for build output.
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+
+# Editor and assistant runtime
+.claude/
+.vscode/
+.idea/
+
+# Local-only material: release artifacts and the pre-Minerva audit record
+release/
+docs/history/
