@@ -130,8 +130,9 @@ The vaults expose their ledgers on-chain (`bridge/`):
 
 These identities are fuzzed by `LedgerInvariants.t.sol`.
 
-Live deployments (test tokens only, 2026-12-03): Minerva testnet 77138 vault
-`0xda32fDd8f5C7B867f21FB5743EB06E779Afc4abF` holding 1,000 test MRV, paired with the Robinhood
+Live deployments (test tokens only, 2026-12-04): Minerva testnet 77138 vault
+`0x3Fb3777e302e2d9bfea2C70F7BC70fC43ee8682b` holding 1,000 test MRV (guardian quorum verified by ML-DSA-65 since
+2026-12-04; the first vault `0xda32fDd8f5C7B867f21FB5743EB06E779Afc4abF` is retired with its locks paused), paired with the Robinhood
 Chain Testnet (46630) vault `0xd61cefD46eA650325Cf998387E8d7e9019d66106` and deposit adapter
 `0xA0062579a7Ad9029714821570b317399BcC4beC9` over a test MRV token
 `0xCb5FBF52477dB34cF4744421717d7ea42B3f78eB`; records in `bridge/deployments/`. The mainnet MRV
