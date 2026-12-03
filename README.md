@@ -36,6 +36,18 @@ git clone https://github.com/MinervaQuantum/minerva-wallet wallet
 | `minerva-testnet` | 77138 | `https://testnet.minervachain.org` (RPC `/rpc`, faucet `/faucet`, PQ relayer `/pq-dev/send-raw`); genesis `0x364c9c46...af38` (relaunched 2026-10-23), bootnode and genesis file in `network/clients/minerva-node/config/minerva-testnet/` and at the site root |
 | `minerva-mainnet` | 77139 | reserved; no genesis yet |
 
+## MRV token
+
+The only MRV token contract Minerva recognises is on Robinhood Chain (chain id 4663):
+`0xBCc08d83dEFafd003ec20dBAB1De2bf9E9E5E880` (name Minerva, symbol MRV, 18 decimals, total supply
+994,141,665 MRV). Explorer: https://robinhoodchain.blockscout.com/token/0xBCc08d83dEFafd003ec20dBAB1De2bf9E9E5E880.
+Website: https://minervachain.org/token/. At Minerva mainnet genesis a bridge reserve of the same
+amount is locked in the native bridge vault, so every ERC-20 MRV redeems for native MRV one for one;
+the total supply is 1,016,141,665 MRV (reserve + 21,000,000 mined + 1,000,000 migration reserve).
+See [docs/05-supply-statement.md](docs/05-supply-statement.md). Any other contract named Minerva or
+MRV, on any chain, is unrelated. The bridge contracts on Robinhood Chain Testnet use a separate
+test token (`bridge/deployments/robinhood-testnet.json`).
+
 Protocol constants: transaction type `0x4D`; ML-DSA-65 verifier precompile `0x...4D00` and
 `MINERVA_TX_CONTEXT` `0x...4D01` (Minerva reserves `0x...4D00` to `0x...4DFF`); system contracts
 `0x...0201` to `0x...0205` (security modes, account readiness, account factory, account control
@@ -53,7 +65,7 @@ native coin MRV with 18 decimals.
 | A counterfactual account can deploy itself with its own gas | `core/vm/evm.go` factory CREATE2 rule | `TestMinervaFactoryCreate2AtAddressWithNonce`; live rotation smoke |
 | Emission is the published schedule, exactly, with no uncle rewards and no difficulty bomb; 30 % of the base fee to the miner, 70 % burned | genesis `blockReward`, `params/mutations/rewards.go` | devnet pays 1.0 MRV per block; `docs/05-supply-statement.md` |
 | `MinervaPQTxV1` envelope with `pqAlgorithm` and `policyVersion`, constant context | node, encoder, SDK, wallet | golden vector shared by Go and TypeScript tests; wallet smokes |
-| Bridge: explicit ledgers with invariants, guardian-attested cancellation and settlement, no timer refunds, time-weighted ETH rewards | `bridge/contracts`, relayer, web app | 42 Foundry tests incl. invariant fuzzing; relayer tests; web smoke |
+| Bridge: explicit ledgers with invariants, guardian-attested cancellation and settlement, no timer refunds, time-weighted rewards | `bridge/contracts`, relayer, web app | 42 Foundry tests incl. invariant fuzzing; relayer tests; web smoke; deployed on Minerva testnet 77138 and Robinhood Chain Testnet 46630 on 2026-12-03 with guardians 2 of 3 (`bridge/deployments/`) |
 | Node health: `minerva doctor` and `minerva_networkInfo` | `cmd/geth/minervacmd.go`, `internal/ethapi` | unit tests per failure mode; live devnet run 9 pass / 0 fail |
 | Reproducible release builds and SSH-signed checksums | `network/scripts/release/` | two builds, identical SHA-256 (`network/docs/release-process.md`) |
 

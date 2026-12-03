@@ -1,8 +1,14 @@
 # Minerva supply statement
 
-Status: draft reconciled from code (2026-10-20). Numbers marked *whitepaper* are allocation
-targets that no genesis implements yet; numbers marked *code* are what the node and contracts in
-this repository enforce today.
+Status: reconciled from code and from the live MRV token (2026-12-03). Numbers marked *code* are
+what the node and contracts in this repository enforce today; numbers marked *token* are read from
+the MRV ERC-20 on Robinhood Chain; numbers marked *decision* are genesis allocations fixed on
+2026-12-03 that the mainnet genesis must implement.
+
+**Total supply: 1,016,141,665 MRV.** It has three parts: a bridge reserve of 994,141,665 MRV that
+backs the MRV already in circulation on Robinhood Chain one for one, 21,000,000 MRV of mined
+issuance, and a 1,000,000 MRV migration reserve. The 26,500,000 MRV cap in the original whitepaper
+is superseded by this statement (section 2).
 
 ## 1. Mined issuance (code)
 
@@ -29,28 +35,64 @@ paid by `minervaBlockReward` to the block winner only (no uncle rewards, no diff
   (`MinervaBaseFeeMinerShare`, verified by `TestMinervaBaseFeeSplit` and live by
   `pnpm devnet:migration-smoke`, which reconciles a block's coinbase delta).
 
-## 2. Genesis allocations
+## 2. The MRV token on Robinhood Chain (token)
 
-| Allocation | Amount | Whitepaper or code | Where |
+MRV exists today as an ERC-20 on Robinhood Chain (chain id 4663):
+
+| Field | Value |
+|---|---|
+| Contract | `0xBCc08d83dEFafd003ec20dBAB1De2bf9E9E5E880` |
+| Name, symbol, decimals | Minerva, MRV, 18 |
+| Total supply | 994,141,665.187 MRV (read on 2026-12-03; no mint function is exposed and the contract has no owner) |
+| Explorer | https://robinhoodchain.blockscout.com/token/0xBCc08d83dEFafd003ec20dBAB1De2bf9E9E5E880 |
+| Market | https://dexscreener.com/robinhood/0xf967a79f47a9a82d31f137d201319e997e8237ac39539d977b1657e8c1ce7b7c |
+
+This is the only MRV token contract Minerva recognises. Any other contract named Minerva or MRV on
+any chain is unrelated. The website publishes the same address at
+https://minervachain.org/token/.
+
+The ERC-20 becomes the native coin of the Minerva chain through the bridge (`bridge/`): a holder
+deposits ERC-20 MRV into the Robinhood Chain deposit adapter and, after finality and a guardian
+threshold, receives native MRV from the `MinervaNativeBridgeVault` on Minerva. Native MRV bridged
+the other way is released from the Robinhood Chain liquidity vault. Neither direction mints: both
+sides pay out of inventory they already hold, which is why the native side needs a reserve equal
+to the ERC-20 supply.
+
+## 3. Genesis allocations (decision of 2026-12-03)
+
+| Allocation | Amount | Status | Where |
 |---|---|---|---|
-| Migration reserve (one-way claim programme) | 1,000,000 MRV | code (contract) + whitepaper (amount) | `MinervaMigrationReserve` at `0x...0205` in every Minerva genesis; funded with 1,000,000 MRV on `minerva-devnet` (exercise only) and on mainnet when its genesis is built; 0 on testnet |
-| Treasury (vested) | 3,000,000 MRV | whitepaper | not in any genesis; vesting not built |
-| Liquidity and audits | 1,500,000 MRV | whitepaper | not in any genesis |
-| Mining | 21,000,000 MRV | code | schedule above |
-| **Cap** | **26,500,000 MRV** | whitepaper | not enforced by code beyond the mining schedule; the 1,000,000 migration reserve sits inside this cap; no other allocation exists |
+| Bridge reserve | 994,141,665 MRV | decision | genesis balance of `MinervaNativeBridgeVault` on mainnet as protocol inventory; released only against ERC-20 MRV escrowed on Robinhood Chain, so it enters circulation one for one as the ERC-20 leaves it |
+| Mining | 21,000,000 MRV | code | the `blockReward` schedule in section 1 |
+| Migration reserve (one-way claim programme) | 1,000,000 MRV | code (contract) + decision (amount) | `MinervaMigrationReserve` at `0x...0205` in every Minerva genesis; funded on `minerva-devnet` (exercise only) and on mainnet; 0 on the testnet |
+| **Total** | **1,016,141,665 MRV** | decision | the sum of the three lines; nothing else is allocated |
+
+Why the reserve equals the ERC-20 supply: MRV was issued as an ERC-20 before the chain had a
+mainnet. The chain honours that issuance instead of competing with it. The reserve is not a team
+balance: it sits in the vault contract, which pays out only on a guardian-attested deposit from
+the other chain, and the vault's `ledger()` shows at every block how much is still locked, how
+much has been released and how much is held as refund escrow. Circulating native MRV plus ERC-20
+MRV outside the Robinhood Chain vault therefore never exceeds 994,141,665 MRV plus what has been
+mined.
+
+Superseded figures. The whitepaper's 26,500,000 MRV cap, with a 3,000,000 MRV vested treasury and
+1,500,000 MRV for liquidity and audits, was written before the token launched. Those two lines
+are dropped: no treasury or liquidity allocation exists, and none will appear in the mainnet
+genesis. The migration reserve and the mining schedule are unchanged.
 
 Development profiles prefund accounts that are **not** allocations:
 
 | Profile (chain id) | Prefund | Purpose |
 |---|---|---|
 | `minerva-devnet` (77137) | 1,000,000 MRV to the devnet PQ account | local development and smokes |
-| `minerva-testnet` (77138) | none; the faucet is paid from mined MRV | public testnet |
+| `minerva-testnet` (77138) | treasury account funded at the 2026-10-23 relaunch; the faucet, the testnet bridge vault (1,000 MRV) and testnet contract deployments are paid from it and from mined MRV | public testnet; test MRV has no value |
 
-A Minerva mainnet genesis does not exist yet; when it is built, this table becomes its source of
-truth and the migration reserve, treasury and liquidity lines must appear as genesis balances of
-contracts with their own ledgers (vesting, one-way claim path).
+A Minerva mainnet genesis does not exist yet; when it is built, the allocation table above is its
+source of truth: the bridge reserve appears as the vault's genesis balance (recorded as protocol
+inventory in its ledger) and the migration reserve as the balance of the claim contract. The
+genesis is published with its hash and this statement is updated with it.
 
-## 3. Migration reserve and claims to date
+## 4. Migration reserve and claims to date
 
 `MinervaMigrationReserve` (`network/contracts/src/MinervaMigrationReserve.sol`, system address
 `0x...0205`) holds the allocation and pays it through a one-way claim path: the controller (a
@@ -61,30 +103,41 @@ claimed can come back as a claim. `ledger()` returns reserve, allocated, claimed
 swept. Evidence: 6 Foundry tests and `pnpm devnet:migration-smoke` (root set once, claim once,
 re-claims and bad proofs refused, ledger reconciles).
 
-Claims to date on a public network: **0** (no public Minerva network yet). The eligibility snapshot
-that produces the root is a governance decision and must be published with the root.
+Claims to date on a public network: **0**. The testnet reserve holds 0 MRV and mainnet does not
+exist yet. The eligibility snapshot that produces the root is a governance decision and must be
+published with the root.
 
-## 4. Burned base fees to date
+## 5. Burned base fees to date
 
-Devnet only; no public Minerva network is running. The reconciliation for a public network is
-`sum(baseFeePerGas * gasUsed)` over all blocks, which the explorer will publish once the testnet
-launches.
+The public testnet (chain 77138, relaunched 2026-10-23) burns 70 % of every block's base fee.
+The reconciliation is `sum(baseFeePerGas * gasUsed * 0.7)` over all blocks. The testnet indexer
+publishes the running total as `totals.burnedWei` at
+`https://testnet.minervachain.org/api/indexer/stats` (per day under `/stats/daily`), and the
+explorer at `https://testnet.minervachain.org/explorer` shows it on the home page and the charts page. Testnet MRV has no value, so this figure is a check of the mechanism, not of
+the supply.
 
-## 5. Bridge inventory per ledger category
+## 6. Bridge inventory per ledger category
 
 The vaults expose their ledgers on-chain (`bridge/`):
 
-- Ethereum `MRVBridgeLiquidityVault.ledger()`: `lp`, `protocol`, `queuedWithdrawals`, `reserved`,
-  `balance`, with `balance == lp + protocol + queuedWithdrawals` and `reserved <= lp + protocol`.
+- Remote-chain `MRVBridgeLiquidityVault.ledger()`: `lp`, `protocol`, `queuedWithdrawals`,
+  `reserved`, `balance`, with `balance == lp + protocol + queuedWithdrawals` and
+  `reserved <= lp + protocol`.
 - Minerva `MinervaNativeBridgeVault.ledger()`: `lpInventory`, `protocolInventory`, `escrow`,
   `balance`, with `balance == lpInventory + protocolInventory + escrow` (escrow is the outstanding
-  refund liability).
-- Sepolia deposit adapter: `balance == escrowedMRV + settledLpMRV + settledProtocolMRV`.
+  refund liability). On mainnet the bridge reserve of section 3 is the initial `protocolInventory`.
+- Remote-chain deposit adapter: `balance == escrowedMRV + settledLpMRV + settledProtocolMRV`.
 
-These identities are fuzzed by `LedgerInvariants.t.sol`. Live figures belong to the public
-testnet status page, not to this statement.
+These identities are fuzzed by `LedgerInvariants.t.sol`.
 
-## 6. Long-run security budget
+Live deployments (test tokens only, 2026-12-03): Minerva testnet 77138 vault
+`0xda32fDd8f5C7B867f21FB5743EB06E779Afc4abF` holding 1,000 test MRV, paired with the Robinhood
+Chain Testnet (46630) vault `0xd61cefD46eA650325Cf998387E8d7e9019d66106` and deposit adapter
+`0xA0062579a7Ad9029714821570b317399BcC4beC9` over a test MRV token
+`0xCb5FBF52477dB34cF4744421717d7ea42B3f78eB`; records in `bridge/deployments/`. The mainnet MRV
+token of section 2 is not connected to any bridge contract yet.
+
+## 7. Long-run security budget
 
 After block 630,000,000 the scheduled issuance is zero. Security then rests on fees alone:
 priority fees plus 30 % of base fees to miners, 70 % of base fees burned (D8, implemented). The
