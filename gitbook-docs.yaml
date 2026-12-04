@@ -1,8 +1,4 @@
-# GitBook Site Git Sync: maps the "Minerva Quantum" site to this repository.
-# Lives at the repository root (the Git Sync project directory is "./").
-# The content itself is in gitbook/ (README.md, SUMMARY.md, pages, .gitbook/assets).
 $schema: https://api.gitbook.com/gitbook-docs.yaml
-version: 1
 site:
   title: Minerva
   structure:
