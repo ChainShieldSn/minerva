@@ -7,7 +7,7 @@
 * **Spending from a fresh mainnet account works.** A counterfactual account used to be deployed through the faucet before its first send, and the mainnet has no faucet, so the first send from any new mainnet account failed with "Failed to fetch". Counterfactual accounts now send directly: the native transaction carries the call itself, as the node has always allowed at policy version 0. Extension, mobile and desktop sends, dapp transactions, speed-up and cancel all take this path until the account is deployed.
 * Deployment is self-paid where there is no faucet (a direct call to the account factory) and runs automatically before a key rotation.
 
-### 0.3.1 (2026-12-04)
+### 0.3.1 (2026-12-05)
 
 * **Extension: network switch at runtime.** The popup header has a network picker (Minerva, Minerva Testnet) and the dapp provider follows it: `eth_chainId`, RPC passthrough and every signature use the active network; `wallet_switchEthereumChain` and `wallet_addEthereumChain` accept both built-in networks; connected sites receive `chainChanged`. Before this, a build was pinned to one chain and the bridge showed "Minerva Wallet only supports chain 0x12d52 in this build".
 
@@ -21,7 +21,7 @@ Earlier versions (0.1.2 to 0.2.1) are listed at `https://testnet.minervachain.or
 
 ## SDK
 
-### `@minervaquantum/sdk` 0.4.0, `chain-config` 0.2.0, `pq-native-tx` 0.1.2 (2026-12-05)
+### `@minervaquantum/sdk` 0.4.0, `chain-config` 0.2.0, `pq-native-tx` 0.1.2 (2026-12-04)
 
 * Mainnet (77139) metadata, RPC, explorer and genesis hash constants.
 * `createMinervaClient({ networkName: "mainnet" })`. A client without `networkName` still targets the testnet in this release.

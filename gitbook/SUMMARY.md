@@ -62,4 +62,5 @@
 * [Chain configuration](reference/chain-config.md)
 * [Glossary](reference/glossary.md)
 * [Changelog](reference/changelog.md)
+* [Roadmap](reference/roadmap.md)
 * [Links](reference/links.md)

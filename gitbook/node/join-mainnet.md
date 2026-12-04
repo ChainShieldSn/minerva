@@ -16,6 +16,18 @@ A Minerva node is `minerva-geth`, a CoreGeth fork. This page takes you from noth
 
 Both facts files are also in the network repository under `clients/minerva-node/config/minerva-mainnet/`.
 
+## One command
+
+On a fresh Ubuntu, Debian, Fedora or RHEL-family server, the installer does the Docker install, firewall rule, source build, genesis check and container start in one go. Read it before you run it; it is 8 KB of plain shell. Running it again updates the source, rebuilds and restarts the node and keeps the chain data.
+
+```sh
+curl -fsSL https://minervachain.org/install-node.sh -o install-node.sh
+sha256sum install-node.sh
+sudo bash install-node.sh
+```
+
+The script detects the public IP for `--nat`, or set `MINERVA_PUBLIC_IP` to override it. Set `MINERVA_MINER_ADDRESS=0x...` to mine as well, and `MINERVA_SKIP_FIREWALL=1` if you manage the firewall yourself. Its source is `scripts/install-node.sh` in the network repository. The sections below do the same steps by hand.
+
 ## Option A: Docker (recommended)
 
 Build the node image from source. The build is reproducible, so the binary inside hashes like a published release of the same commit.
