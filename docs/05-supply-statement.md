@@ -87,10 +87,13 @@ Development profiles prefund accounts that are **not** allocations:
 | `minerva-devnet` (77137) | 1,000,000 MRV to the devnet PQ account | local development and smokes |
 | `minerva-testnet` (77138) | treasury account funded at the 2026-10-23 relaunch; the faucet, the testnet bridge vault (1,000 MRV) and testnet contract deployments are paid from it and from mined MRV | public testnet; test MRV has no value |
 
-A Minerva mainnet genesis does not exist yet; when it is built, the allocation table above is its
-source of truth: the bridge reserve appears as the vault's genesis balance (recorded as protocol
-inventory in its ledger) and the migration reserve as the balance of the claim contract. The
-genesis is published with its hash and this statement is updated with it.
+The Minerva mainnet (chain 77139) launched on 2026-12-04 from
+`network/clients/minerva-node/config/minerva-mainnet/genesis.json`, genesis hash
+`0xc6c1ed201cf79b13116217843a4711628f02d58bedfa4100a7fb3b4385f7dd07` (final). It implements the table
+above and nothing else: the bridge reserve is the vault's genesis balance (recorded as protocol
+inventory in its ledger) and the migration reserve is the balance of the claim contract; every other
+account, including the relayer, started at zero. Block rewards go to the miner account
+`0x8d9995f821f7EcA7FcE62bb81Ce20B84e4Ac5792`.
 
 ## 4. Migration reserve and claims to date
 
@@ -103,8 +106,8 @@ claimed can come back as a claim. `ledger()` returns reserve, allocated, claimed
 swept. Evidence: 6 Foundry tests and `pnpm devnet:migration-smoke` (root set once, claim once,
 re-claims and bad proofs refused, ledger reconciles).
 
-Claims to date on a public network: **0**. The testnet reserve holds 0 MRV and mainnet does not
-exist yet. The eligibility snapshot that produces the root is a governance decision and must be
+Claims to date on a public network: **0**. The testnet reserve holds 0 MRV and the mainnet reserve
+holds its full 1,000,000 MRV; no root has been published. The eligibility snapshot that produces the root is a governance decision and must be
 published with the root.
 
 ## 5. Burned base fees to date
@@ -135,8 +138,17 @@ Live deployments (test tokens only, 2026-12-04): Minerva testnet 77138 vault
 2026-12-04; the first vault `0xda32fDd8f5C7B867f21FB5743EB06E779Afc4abF` is retired with its locks paused), paired with the Robinhood
 Chain Testnet (46630) vault `0xd61cefD46eA650325Cf998387E8d7e9019d66106` and deposit adapter
 `0xA0062579a7Ad9029714821570b317399BcC4beC9` over a test MRV token
-`0xCb5FBF52477dB34cF4744421717d7ea42B3f78eB`; records in `bridge/deployments/`. The mainnet MRV
-token of section 2 is not connected to any bridge contract yet.
+`0xCb5FBF52477dB34cF4744421717d7ea42B3f78eB`; records in `bridge/deployments/`.
+
+Robinhood Chain mainnet (4663): the bridge contracts for the MRV token of section 2 were deployed on
+2026-12-04 (deposit adapter `0xB0E7dF10A93F4cbb49AF21CD433cFF661A19cD9e`, liquidity vault
+`0xA69b9c5c46431C746a0761c8D1F48452c39D999a`; `bridge/deployments/robinhood.json`, sources verified on
+Sourcify). Deposits opened on 2026-12-04 when the Minerva mainnet (77139) launched with the native vault
+`0x...0303` holding the reserve; the relayer runs on the mainnet host. Since the same day releases up to
+1,000 MRV take the instant lane (paid after one Robinhood Chain block, at most 5,000 MRV of such
+releases outstanding before finality); larger deposits wait for the rollup's finalized tag. The Robinhood liquidity vault
+holds 0 MRV until liquidity is added, so native MRV cannot yet leave Minerva. No MRV has crossed the
+bridge at the time of writing.
 
 ## 7. Long-run security budget
 

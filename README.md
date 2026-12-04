@@ -17,7 +17,7 @@ this repository holds the overview and the programme documents.
 | [minerva-network](https://github.com/MinervaQuantum/minerva-network) | `network/` | The Minerva node (`minerva-geth`, a CoreGeth fork), account and system contracts, SDK, chain config, devnet tooling, testnet launch tooling, release tooling |
 | [minerva-bridge](https://github.com/MinervaQuantum/minerva-bridge) | `bridge/` | The Minerva bridge: Ethereum and Minerva vaults with explicit ledgers, guardian-attested cancellation and settlement, time-weighted ETH rewards, relayer, indexer, web app |
 | [minerva-wallet](https://github.com/MinervaQuantum/minerva-wallet) | `wallet/` | Minerva Wallet: mobile (Expo), browser extension (Plasmo) and desktop (Tauri) apps with the `@minerva/evm` and `pq-crypto` packages |
-| [minerva](https://github.com/MinervaQuantum/minerva) (this one) | `docs/` | Programme documents: the bridge accounting and rewards specification and the supply statement |
+| [minerva](https://github.com/MinervaQuantum/minerva) (this one) | `docs/`, `gitbook/` | Programme documents (the bridge accounting and rewards specification and the supply statement) and the public documentation site (`gitbook/`, synced to GitBook) |
 
 The wallet and the bridge link packages from the network repository by relative path
 (`../network/packages/...`), so clone the three side by side under those directory names:
@@ -34,7 +34,7 @@ git clone https://github.com/MinervaQuantum/minerva-wallet wallet
 |---|---|---|
 | `minerva-devnet` | 77137 | local: `pnpm devnet:start` in `network/` |
 | `minerva-testnet` | 77138 | `https://testnet.minervachain.org` (RPC `/rpc`, faucet `/faucet`, PQ relayer `/pq-dev/send-raw`); genesis `0x364c9c46...af38` (relaunched 2026-10-23), bootnode and genesis file in `network/clients/minerva-node/config/minerva-testnet/` and at the site root |
-| `minerva-mainnet` | 77139 | reserved; no genesis yet |
+| `minerva-mainnet` | 77139 | `https://mainnet.minervachain.org` (RPC `/rpc`, PQ relayer `/pq-dev/send-raw`, bridge `/bridge`, Blockscout at `blockscout-mainnet.minervachain.org`); launched 2026-12-04, genesis `0xc6c1ed20...7dd07`, two bootnodes in `network/clients/minerva-node/config/minerva-mainnet/` and at the site root |
 
 ## MRV token
 
