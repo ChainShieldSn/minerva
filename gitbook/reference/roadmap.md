@@ -172,6 +172,7 @@ Newest first. Every line links to something you can check. The full record is in
 | --- | --- | --- |
 | 2026-12-05 | Public documentation site | [docs.minervachain.org](https://docs.minervachain.org/) |
 | 2026-12-05 | Minerva Wallet 0.3.2: first send from a new mainnet account | [Downloads](https://testnet.minervachain.org/downloads/0.3.2/) |
+| 2026-12-05 | Check-it-yourself page: reserve and verifier calls with expected answers | [Check it yourself](https://minervachain.org/verify/) |
 | 2026-12-05 | Minerva Wallet 0.3.1: network switch in the extension | [Changelog](https://docs.minervachain.org/reference/changelog) |
 | 2026-12-04 | SDK 0.4.0 with mainnet support | [npm](https://www.npmjs.com/package/@minervaquantum/sdk) |
 | 2026-12-04 | Minerva Wallet 0.3.0: mainnet by default | [Changelog](https://docs.minervachain.org/reference/changelog) |
@@ -198,3 +199,4 @@ Newest first. Every line links to something you can check. The full record is in
 ## Changes to this page
 
 * 2026-12-05: Page published.
+* 2026-12-05: Shipped log: check-it-yourself page added.

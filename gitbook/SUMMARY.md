@@ -59,6 +59,7 @@
 ## Reference
 
 * [Addresses and constants](reference/addresses.md)
+* [Check it yourself](reference/verify-it-yourself.md)
 * [Chain configuration](reference/chain-config.md)
 * [Glossary](reference/glossary.md)
 * [Changelog](reference/changelog.md)
