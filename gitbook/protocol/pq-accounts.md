@@ -27,6 +27,7 @@ An account has two states:
 | Public key | 1,952 bytes |
 | Signature | 3,309 bytes |
 | Private key | derived from a 32-byte seed held by the wallet |
+| Signing | hedged, as FIPS 204 recommends: fresh randomness goes into every signature, so signing the same message twice gives two different valid signatures |
 | Commitment | `keccak256(publicKey)`, what the registries store |
 
 The node's verifier is the Cloudflare CIRCL implementation, exposed at precompile `0x…4D00` with the ABI `(bytes publicKey, bytes message, bytes context, bytes signature) → (bool valid)`.

@@ -44,7 +44,8 @@ It does not use: impossible to hack; forever quantum-proof; every subsystem is f
 
 ## Primitives
 
-* ML-DSA-65 (FIPS 204) is the account-control primitive. Verifier: Cloudflare CIRCL `mldsa65`.
-* SLH-DSA (FIPS 205) is the fallback track. A SPHINCS⁻ research snapshot is vendored for evaluation; it is not consensus code and not an account signing mode.
+* ML-DSA-65 (FIPS 204) is the default account-control primitive. Verifier: Cloudflare CIRCL `mldsa65`. Wallets and the SDK sign hedged (fresh randomness per signature, the FIPS 204 recommendation), which makes fault attacks on the signing device harder than deterministic signing would.
+* MHL-1, a hash-based XMSS-style scheme over keccak256, is the second account key type from the `minervaHashLadder` upgrade. Its message digest is not randomized, so it relies on keccak256 collision resistance; see [Hash-based accounts](hash-based-accounts.md).
+* SLH-DSA (FIPS 205) remains a research track. A SPHINCS⁻ snapshot is vendored for evaluation; it is not consensus code and not an account signing mode.
 
 Full documents: [threat model](https://github.com/MinervaQuantum/minerva-network/blob/main/docs/security/threat-model.md), [coverage matrix](https://github.com/MinervaQuantum/minerva-network/blob/main/docs/quantum-readiness/coverage-matrix.md), [admin control inventory](https://github.com/MinervaQuantum/minerva-network/blob/main/docs/security/admin-control-inventory.md).

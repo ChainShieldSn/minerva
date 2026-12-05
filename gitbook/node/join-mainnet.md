@@ -18,7 +18,7 @@ Both facts files are also in the network repository under `clients/minerva-node/
 
 ## One command
 
-On a fresh Ubuntu, Debian, Fedora or RHEL-family server, the installer does the Docker install, firewall rule, source build, genesis check and container start in one go. Read it before you run it; it is 8 KB of plain shell. Running it again updates the source, rebuilds and restarts the node and keeps the chain data.
+On a fresh Ubuntu, Debian, Fedora, RHEL-family or Arch server, the installer does the Docker install, firewall rule, source build, genesis check and container start in one go. Read it before you run it; it is 8 KB of plain shell. Running it again updates the source, rebuilds and restarts the node and keeps the chain data.
 
 ```sh
 curl -fsSL https://minervachain.org/install-node.sh -o install-node.sh

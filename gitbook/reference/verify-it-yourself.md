@@ -57,7 +57,7 @@ curl -s -X POST -H 'content-type: application/json' https://mainnet.minervachain
   --data '{"jsonrpc":"2.0","id":1,"method":"eth_getCode","params":["0x0000000000000000000000000000000000004D00","latest"]}'
 ```
 
-The signed vector is public and reproducible: [mldsa65-vector.json](https://minervachain.org/verify/mldsa65-vector.json) holds the key, message, context and signature. The key comes from a public seed and holds nothing. Regenerate it with the SDK:
+The signed vector is public and reproducible: [mldsa65-vector.json](https://minervachain.org/verify/mldsa65-vector.json) holds the key, message, context and signature. The key comes from a public seed and holds nothing. It is signed deterministically so it reproduces byte for byte; wallets sign hedged, with fresh randomness each time. Regenerate it with the SDK:
 
 ```ts
 import { generateMLDSA65KeyPair, signMLDSA65 } from "@minervaquantum/pq-native-tx";
@@ -65,7 +65,7 @@ import { encodeAbiParameters, stringToHex, keccak256 } from "viem";
 
 const kp = generateMLDSA65KeyPair(keccak256(stringToHex("minervachain.org verify-it-yourself 2026-12-05")));
 const message = stringToHex("Minerva mainnet 77139: anyone can check this signature");
-const signature = signMLDSA65(message, kp.privateKey, { context: "MINERVA_DOCS_DEMO" });
+const signature = signMLDSA65(message, kp.privateKey, { context: "MINERVA_DOCS_DEMO", deterministic: true });
 const data = encodeAbiParameters(
   [{ type: "bytes" }, { type: "bytes" }, { type: "bytes" }, { type: "bytes" }],
   [kp.publicKey, message, stringToHex("MINERVA_DOCS_DEMO"), signature],

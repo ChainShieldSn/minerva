@@ -29,7 +29,9 @@ MHL-1 is a hash-based signature scheme built like XMSS (RFC 8391): Winternitz on
 
 A one-time key must never sign two different messages. Minerva makes that a consensus rule instead of trusting the wallet: the account key carries a `startNonce`, and the leaf a transaction uses must equal the account's nonce minus `startNonce`. An account nonce never goes down, so no leaf can be used twice on chain, even by a wallet restored from its seed alone.
 
-The full specification is in the network repository: `docs/architecture/hash-ladder-accounts.md`.
+**One design choice to know about.** Standard XMSS mixes a fresh random value into the message hash of every signature. MHL-1 does not: its digest is keccak256 of the context, the key's public seed and root, and the transaction's signing hash. Its security therefore rests on keccak256 being collision resistant, about 2^128 work, the same assumption Ethereum makes for transaction hashes. Every message MHL-1 signs is a transaction hash your own wallet built, and consensus fixes which one-time key signs it, so the stronger randomized form adds little here.
+
+The full specification, including this design note, is in the network repository: `docs/architecture/hash-ladder-accounts.md`.
 
 ## What a wallet does for you
 
