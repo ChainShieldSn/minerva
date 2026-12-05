@@ -26,7 +26,13 @@ sha256sum install-node.sh
 sudo bash install-node.sh
 ```
 
-The script detects the public IP for `--nat`, or set `MINERVA_PUBLIC_IP` to override it. Set `MINERVA_MINER_ADDRESS=0x...` to mine as well, and `MINERVA_SKIP_FIREWALL=1` if you manage the firewall yourself. Its source is `scripts/install-node.sh` in the network repository. The sections below do the same steps by hand.
+Options go after `sudo` on the same line, because sudo drops variables set before it:
+
+```sh
+sudo MINERVA_MINER_ADDRESS=0x... MINERVA_MINER_THREADS=2 bash install-node.sh
+```
+
+`MINERVA_MINER_ADDRESS` mines as well, paying rewards to that Minerva Account. `MINERVA_PUBLIC_IP` overrides the detected public IPv4 address for `--nat`. `MINERVA_SKIP_FIREWALL=1` leaves ufw and firewalld alone. The script saves these to `/opt/minerva/node.env`, so a plain re-run keeps them; pass `MINERVA_MINER_ADDRESS=` empty to stop mining. Its source is `scripts/install-node.sh` in the network repository. The sections below do the same steps by hand.
 
 ## Option A: Docker (recommended)
 
