@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated 5 December 2026. This page is generated from the same data as [minervachain.org/roadmap](https://minervachain.org/roadmap/).
+Updated 6 December 2026. This page is generated from the same data as [minervachain.org/roadmap](https://minervachain.org/roadmap/).
 
 Mainnet has been live since 4 December 2026. The roadmap lists the work in order and says what done means for each item. It carries no dates for anything that is not scheduled.
 
@@ -55,6 +55,14 @@ Work in hand since launch. A short list on purpose: an item leaves when its done
 **Done when:** No page labels mainnet data as testnet data or describes a mainnet component as pending, and Core v1 lists a verification run on the mainnet build.
 
 [Core v1 evidence](https://minervachain.org/core-v1/)
+
+### Hash-based accounts (MHL-1)
+
+*Network.* A second account key type whose security rests on keccak256 alone, chosen at account creation. Consensus binds each one-time key to the account nonce, so none can be used twice. Built and tested; scheduled on the testnet at block 307,000.
+
+**Done when:** Mainnet activates the minervaHashLadder upgrade at an announced block, and Minerva Wallet creates, sends from and rotates hash-based accounts there.
+
+[How it works](https://docs.minervachain.org/protocol/hash-based-accounts)
 
 ## Next
 
@@ -132,10 +140,6 @@ Designed or under research. Each item waits on a network upgrade, a decision or 
 
 *Wallet · Decision open.* Specified. It changes the account contract, and how it reaches existing mainnet accounts is undecided.
 
-### Hash-based fallback signatures
-
-*Network · Research.* SLH-DSA as a second algorithm, and the means to change algorithms.
-
 ### Post-quantum control on the Robinhood Chain side
 
 *Bridge.* Guardians there use secp256k1 today. This depends on what the remote chain supports.
@@ -162,7 +166,7 @@ A rule change ships as a named fork with a block number. It is announced in adva
 | --- | --- |
 | Forks at genesis | all four protocol forks, block 0 |
 | Forks since genesis | none |
-| Would need a fork | ML-DSA gas model · node identity and transport · hash-based fallback signatures |
+| Would need a fork | ML-DSA gas model · node identity and transport · hash-based accounts (scheduled on testnet) |
 
 ## Shipped
 
@@ -200,3 +204,4 @@ Newest first. Every line links to something you can check. The full record is in
 
 * 2026-12-05: Page published.
 * 2026-12-05: Shipped log: check-it-yourself page added.
+* 2026-12-06: Hash-based accounts moved from Later to Now: built, and scheduled on the testnet at block 307,000.

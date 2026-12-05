@@ -25,6 +25,7 @@
 * [Post-quantum accounts](protocol/pq-accounts.md)
 * [The native transaction](protocol/native-transaction.md)
 * [Account control, rotation and device keys](protocol/account-control.md)
+* [Hash-based accounts (MHL-1)](protocol/hash-based-accounts.md)
 * [Consensus, mining and emission](protocol/consensus-and-mining.md)
 * [Precompiles and system contracts](protocol/system-contracts.md)
 * [Networking](protocol/networking.md)

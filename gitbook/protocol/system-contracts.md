@@ -8,6 +8,7 @@ Minerva reserves the precompile range `0x…4D00` to `0x…4DFF` and installs it
 |---|---|---|---|
 | `0x0000000000000000000000000000000000004D00` | ML-DSA-65 verify | `(bytes publicKey, bytes message, bytes context, bytes signature) → (bool valid)` | priced per call |
 | `0x0000000000000000000000000000000000004D01` | `MINERVA_TX_CONTEXT` | `() → (address account, bytes32 keyCommitment, uint8 algorithm, uint64 policyVersion, bytes32 factorySalt)` for the native transaction being executed, zeros otherwise | 100 |
+| `0x0000000000000000000000000000000000004D02` | MHL-1 verify, from the `minervaHashLadder` upgrade | `(bytes publicKey, bytes message, bytes context, bytes signature) → (bool valid)`; see [Hash-based accounts](hash-based-accounts.md) | 60,000 |
 
 `0x…0100` is left free for RIP-7212 / EIP-7951 (secp256r1) and is not a Minerva precompile.
 
@@ -32,6 +33,7 @@ function verify(bytes memory pk, bytes memory msg_, bytes memory ctx, bytes memo
 | `0x0000000000000000000000000000000000000203` | `MinervaAccountFactory` | `createAccount(bytes32 salt, bytes pqPublicKey)`; deterministic `CREATE2` deployment; returns the existing account if already deployed |
 | `0x0000000000000000000000000000000000000204` | `AccountControlRegistry` | `(commitment, algorithm, policyVersion)` and device keys per account; read by consensus |
 | `0x0000000000000000000000000000000000000205` | `MinervaMigrationReserve` | the 1,000,000 MRV one-way claim programme |
+| `0x0000000000000000000000000000000000000206` | `MinervaHashLadderAccountFactory` | installed by the `minervaHashLadder` upgrade at its block; deploys hash-based accounts, see [Hash-based accounts](hash-based-accounts.md) |
 
 ## Bridge contracts (Minerva side)
 
