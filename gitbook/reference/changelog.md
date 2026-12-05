@@ -2,6 +2,11 @@
 
 ## Minerva Wallet
 
+### 0.4.0 (2026-12-06)
+
+* **Hash-based accounts (MHL-1).** Creating an account now offers a second key type, whose security rests on keccak256 alone. It is available on a network where the `minervaHashLadder` upgrade is active: the testnet from block 307,000; mainnet is not scheduled. A hash-based key signs transactions only, 65,536 per key, and is rotated in place keeping the address; the Security screen shows how many signatures are left. A pending transaction from such an account cannot be sped up or cancelled, by design. See [Hash-based accounts](../protocol/hash-based-accounts.md).
+* **Hedged ML-DSA-65 signing.** Every signature now mixes in fresh randomness, as FIPS 204 recommends. Nothing changes for the network.
+
 ### 0.3.2 (2026-12-05)
 
 * **Spending from a fresh mainnet account works.** A counterfactual account used to be deployed through the faucet before its first send, and the mainnet has no faucet, so the first send from any new mainnet account failed with "Failed to fetch". Counterfactual accounts now send directly: the native transaction carries the call itself, as the node has always allowed at policy version 0. Extension, mobile and desktop sends, dapp transactions, speed-up and cancel all take this path until the account is deployed.

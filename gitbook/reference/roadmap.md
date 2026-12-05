@@ -18,11 +18,11 @@ Work in hand since launch. A short list on purpose: an item leaves when its done
 
 ### Current wallet on every channel
 
-*Wallet.* Version 0.3.2 is a direct download today. The Chrome Web Store listing and the macOS and Windows builds are still at 0.2.1.
+*Wallet.* Version 0.4.0 is a direct download today. The Chrome Web Store listing and the macOS and Windows builds are still at 0.2.1.
 
 **Done when:** The Chrome Web Store, the GitHub release and the download page serve the same version.
 
-[Downloads](https://testnet.minervachain.org/downloads/0.3.2/)
+[Downloads](https://testnet.minervachain.org/downloads/0.4.0/)
 
 ### Mainnet source and a tagged node release
 
@@ -174,8 +174,9 @@ Newest first. Every line links to something you can check. The full record is in
 
 | Date | What | Proof |
 | --- | --- | --- |
+| 2026-12-06 | Minerva Wallet 0.4.0: hash-based accounts and hedged ML-DSA-65 signing | [Changelog](https://docs.minervachain.org/reference/changelog) |
 | 2026-12-05 | Public documentation site | [docs.minervachain.org](https://docs.minervachain.org/) |
-| 2026-12-05 | Minerva Wallet 0.3.2: first send from a new mainnet account | [Downloads](https://testnet.minervachain.org/downloads/0.3.2/) |
+| 2026-12-05 | Minerva Wallet 0.4.0: first send from a new mainnet account | [Downloads](https://testnet.minervachain.org/downloads/0.4.0/) |
 | 2026-12-05 | Check-it-yourself page: reserve and verifier calls with expected answers | [Check it yourself](https://minervachain.org/verify/) |
 | 2026-12-05 | Minerva Wallet 0.3.1: network switch in the extension | [Changelog](https://docs.minervachain.org/reference/changelog) |
 | 2026-12-04 | SDK 0.4.0 with mainnet support | [npm](https://www.npmjs.com/package/@minervaquantum/sdk) |
@@ -205,3 +206,4 @@ Newest first. Every line links to something you can check. The full record is in
 * 2026-12-05: Page published.
 * 2026-12-05: Shipped log: check-it-yourself page added.
 * 2026-12-06: Hash-based accounts moved from Later to Now: built, and scheduled on the testnet at block 307,000.
+* 2026-12-06: Shipped log: Minerva Wallet 0.4.0.
