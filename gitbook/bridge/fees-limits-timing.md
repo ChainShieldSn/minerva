@@ -25,8 +25,7 @@ Sending 100 MRV delivers 99.7 MRV. Sending exactly 1 MRV is **rejected** by the 
 |---|---|---|
 | Robinhood Chain to Minerva | up to 1,000 MRV | about 15 seconds: one Robinhood block, one relayer poll, one Minerva block |
 | Robinhood Chain to Minerva | over 1,000 MRV, or fast-lane exposure used up | until Robinhood's `finalized` tag covers the deposit, about 20 minutes |
-| Minerva to Robinhood Chain | up to 1,000 MRV | about 3 Minerva blocks plus one Robinhood block |
-| Minerva to Robinhood Chain | over 1,000 MRV | 12 Minerva blocks |
+| Minerva to Robinhood Chain | any amount | 360 Minerva blocks, about an hour (raised from 12 on 6 December 2026 while mining is concentrated) |
 
 The quote endpoint `/bridge/relayer/bridge/quote` and the web app's "Time to receive" row tell you which lane applies before you send.
 

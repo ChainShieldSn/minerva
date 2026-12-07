@@ -7,7 +7,7 @@ Move native MRV from Minerva into ERC-20 MRV on Robinhood Chain. You sign one lo
 * MRV in your Minerva account, plus a little extra for gas.
 * A Robinhood Chain address to receive the ERC-20 MRV.
 * **Check liquidity.** The Robinhood vault pays out of inventory deposited by liquidity providers. The bridge's health line shows the available amount; a lock larger than that cannot be released and will go through expiry and refund instead. The reserve on the Minerva side does not help in this direction.
-* Minimum 1.00301 MRV; up to 1,000 MRV takes the fast lane (3 Minerva blocks); larger amounts wait 12 Minerva blocks.
+* Minimum 1.00301 MRV. Every transfer in this direction waits 360 Minerva blocks, about an hour. Mining on mainnet is concentrated: one address produces most blocks; see [How the bridge works](../bridge/how-it-works.md#finality).
 
 ## Steps
 
@@ -20,7 +20,7 @@ Move native MRV from Minerva into ERC-20 MRV on Robinhood Chain. You sign one lo
 
 ## Fees and timing
 
-0.30 % of the amount is deducted; the Minerva gas for the lock is paid by your account; the Robinhood gas for the release is paid by the relayer. Fast-lane transfers complete in well under a minute; standard-lane transfers take 12 Minerva blocks plus a Robinhood block.
+0.30 % of the amount is deducted; the Minerva gas for the lock is paid by your account; the Robinhood gas for the release is paid by the relayer. Transfers take 360 Minerva blocks plus a Robinhood block, about an hour.
 
 ## If the vault cannot pay
 

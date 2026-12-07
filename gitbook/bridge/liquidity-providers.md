@@ -1,26 +1,27 @@
 # Liquidity providers
 
-Liquidity providers (LPs) deposit ERC-20 MRV into the liquidity vault on Robinhood Chain. That MRV is what users receive when they bridge native MRV from Minerva to Robinhood Chain. In return LPs earn ETH rewards, distributed per epoch in proportion to time-weighted liquidity.
+Liquidity providers (LPs) deposit ERC-20 MRV into the liquidity vault on Robinhood Chain. That MRV is what users receive when they bridge native MRV from Minerva to Robinhood Chain. In return LPs receive half of every bridge fee, added to the vault once a week.
 
 This is not wrapped MRV and not a minting bridge: your deposit is real MRV that the vault pays out to bridge users, and MRV flowing the other way (deposits into the adapter that have settled) replenishes the inventory.
 
 ## Deposit and withdraw
 
-* Deposit through the **Liquidity** tab at `mainnet.minervachain.org/bridge`. You receive vault shares.
-* Withdrawals use a request-and-cooldown flow with a **7-day cooldown**. Shares pending withdrawal stop earning rewards, and their MRV is excluded from the liquidity available to the bridge.
+* Deposit at [mainnet.minervachain.org/bridge/liquidity](https://mainnet.minervachain.org/bridge/liquidity) with a Robinhood Chain wallet such as MetaMask. You receive vault shares. The Minerva Wallet's **Earn** tab shows the pool and your position read-only and opens this page for deposits.
+* Withdrawals use a request-and-cooldown flow with a **7-day cooldown**. The MRV amount is fixed when you request the withdrawal, and that MRV is excluded from the liquidity available to the bridge.
 * If one-sided demand has drained the vault, a withdrawal can be delayed until inventory returns from settled deposits or new LPs.
 
-## Rewards
+## How LPs are paid
 
-ETH rewards are funded per epoch (7 days) and split by share-seconds:
+Every bridge transfer pays a 0.3 % fee. **50 % of the fees of every completed transfer, in both directions,** go to LPs:
 
-```text
-your reward = epoch ETH × your share-seconds / all share-seconds
-```
+* Once a week, on Thursday at 00:00 UTC, the fee-share payer `0x972ff91Ec7DfdE53e3FcBF0ADC43DEAA80D8440D` adds that MRV to the vault's LP inventory with `replenish(lpAmount, 0)`.
+* No new shares are created, so the value of every share rises. You collect it when you withdraw.
+* Fees count from transfers started on or after 7 December 2026. Each transfer's fee is paid at most once.
+* A week with no LPs in the vault, or a payer short of MRV, rolls its share into the next week.
 
-Shares earn from the moment they are active (deposit, or a cancelled withdrawal) until they stop (withdrawal request). Funding that arrives during an epoch is weighted over the whole epoch, so depositing just before a top-up earns only the seconds after the deposit. An epoch with no eligible liquidity rolls its funding into the next epoch. Claiming costs gas proportional to the number of epochs since your last interaction, never to the number of depositors.
+There is no fixed rate: what LPs receive is what users pay in fees. Live figures and every payout are on the [stats page](https://mainnet.minervachain.org/bridge/stats).
 
-The interface shows three numbers separately: funded ETH for the epoch, your estimated allocation (which changes until the epoch ends), and claimable ETH. ETH that comes from a treasury or incentive budget is labelled as an incentive, not as bridge revenue.
+The vault also has a time-weighted ETH reward distributor. It is not funded and the app does not show it.
 
 ## The ledger
 

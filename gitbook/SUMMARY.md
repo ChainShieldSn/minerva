@@ -55,6 +55,7 @@
 * [Fees, limits and timing](bridge/fees-limits-timing.md)
 * [Contract addresses](bridge/contract-addresses.md)
 * [Liquidity providers](bridge/liquidity-providers.md)
+* [Referrals](bridge/referrals.md)
 * [Security assumptions](bridge/security-assumptions.md)
 
 ## Reference

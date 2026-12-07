@@ -18,11 +18,11 @@ Work in hand since launch. A short list on purpose: an item leaves when its done
 
 ### Current wallet on every channel
 
-*Wallet.* Version 0.4.0 is a direct download today. The Chrome Web Store listing and the macOS and Windows builds are still at 0.2.1.
+*Wallet.* Version 0.5.2 is a direct download today. The Chrome Web Store listing and the macOS and Windows builds are still at 0.2.1.
 
 **Done when:** The Chrome Web Store, the GitHub release and the download page serve the same version.
 
-[Downloads](https://testnet.minervachain.org/downloads/0.4.0/)
+[Downloads](https://testnet.minervachain.org/downloads/0.5.2/)
 
 ### Mainnet source and a tagged node release
 
@@ -118,12 +118,6 @@ Defined work, in rough order. No dates.
 
 **Done when:** A forge script --broadcast or Hardhat deployment reaches mainnet by following the documentation, and the SDK defaults to mainnet.
 
-### Liquidity providers in the bridge app
-
-*Bridge · Terms first.* Deposits and withdrawals with a queue view. Written terms, including how losses are allocated, come first. The reward distributor exists, but whether and how its epochs are funded is undecided.
-
-**Done when:** The terms are published, and a deposit and a withdrawal can be made in the app.
-
 ## Later
 
 Designed or under research. Each item waits on a network upgrade, a decision or something outside the project, and may change.
@@ -174,9 +168,15 @@ Newest first. Every line links to something you can check. The full record is in
 
 | Date | What | Proof |
 | --- | --- | --- |
+| 2026-12-07 | Minerva Wallet 0.5.2: Earn tab with the bridge pool, your position and your referral link | [Changelog](https://docs.minervachain.org/reference/changelog) |
+| 2026-12-07 | Bridge referrals: 10 % of the fee, paid weekly, recorded on-chain | [Refer](https://mainnet.minervachain.org/bridge/refer) |
+| 2026-12-07 | Bridge stats page and public read API | [Stats](https://mainnet.minervachain.org/bridge/stats) |
+| 2026-12-07 | Liquidity providers in the bridge app: deposit, withdraw, and 50 % of every bridge fee weekly | [Liquidity](https://mainnet.minervachain.org/bridge/liquidity) |
+| 2026-12-06 | Minerva Wallet 0.5.1: Android styling fix | [Changelog](https://docs.minervachain.org/reference/changelog) |
+| 2026-12-06 | Minerva Wallet 0.5.0: new design, USD values and a second pre-signing check | [Changelog](https://docs.minervachain.org/reference/changelog) |
 | 2026-12-06 | Minerva Wallet 0.4.0: hash-based accounts and hedged ML-DSA-65 signing | [Changelog](https://docs.minervachain.org/reference/changelog) |
 | 2026-12-05 | Public documentation site | [docs.minervachain.org](https://docs.minervachain.org/) |
-| 2026-12-05 | Minerva Wallet 0.4.0: first send from a new mainnet account | [Downloads](https://testnet.minervachain.org/downloads/0.4.0/) |
+| 2026-12-05 | Minerva Wallet 0.5.2: first send from a new mainnet account | [Downloads](https://testnet.minervachain.org/downloads/0.5.2/) |
 | 2026-12-05 | Check-it-yourself page: reserve and verifier calls with expected answers | [Check it yourself](https://minervachain.org/verify/) |
 | 2026-12-05 | Minerva Wallet 0.3.1: network switch in the extension | [Changelog](https://docs.minervachain.org/reference/changelog) |
 | 2026-12-04 | SDK 0.4.0 with mainnet support | [npm](https://www.npmjs.com/package/@minervaquantum/sdk) |
@@ -199,7 +199,7 @@ Newest first. Every line links to something you can check. The full record is in
 * Nothing about price, listings, markets or returns.
 * No independent review or audit has taken place. Nothing here has been examined by a party outside the project.
 * Items under Later can change or be dropped. The list of changes to this page records it when they do.
-* Whether liquidity provider rewards are funded, migration reserve eligibility and further chains are undecided.
+* Migration reserve eligibility and further chains are undecided.
 
 ## Changes to this page
 
@@ -207,3 +207,7 @@ Newest first. Every line links to something you can check. The full record is in
 * 2026-12-05: Shipped log: check-it-yourself page added.
 * 2026-12-06: Hash-based accounts moved from Later to Now: built, and scheduled on the testnet at block 307,000.
 * 2026-12-06: Shipped log: Minerva Wallet 0.4.0.
+* 2026-12-06: Shipped log: Minerva Wallet 0.5.0.
+* 2026-12-06: Shipped log: Minerva Wallet 0.5.1.
+* 2026-12-07: Liquidity providers moved from Next to Shipped: the liquidity page and the weekly 50 % fee share are live.
+* 2026-12-07: Shipped log: bridge stats, bridge referrals and Minerva Wallet 0.5.2.

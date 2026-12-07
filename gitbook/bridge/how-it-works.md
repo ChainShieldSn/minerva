@@ -40,7 +40,9 @@ Executed transfers are settled on the source chain by the relayer and can never 
 | Direction | Standard lane | Fast lane |
 |---|---|---|
 | Robinhood Chain to Minerva | the deposit block must be at or below Robinhood's `finalized` tag (batch posted to Ethereum and that block final), about 20 minutes | releases up to 1,000 MRV go out after 1 Robinhood block |
-| Minerva to Robinhood Chain | 12 Minerva blocks | releases up to 1,000 MRV go out after 3 Minerva blocks |
+| Minerva to Robinhood Chain | 360 Minerva blocks, about an hour | closed while mining is concentrated |
+
+Since 6 December 2026 the Minerva side waits 360 blocks instead of 12, and the fast lane no longer serves Minerva to Robinhood Chain. One mining address was producing about 92 % of mainnet blocks; a miner that large could rewrite recent blocks and undo a lock after the release was paid. The longer wait gives the operators time to see a deep reorg and pause the bridge first. Both settings return to their earlier values once hashrate is spread across more miners.
 
 The fast lane caps the total of fast releases not yet fully final at 5,000 MRV; once that exposure is used, further transfers wait for the standard lane until earlier ones finalise. Right before any release the relayer re-reads the source receipt and refuses to pay if the transaction is gone, reverted or moved to a different block. A reorg below a release already paid is carried by the pool, never by a user.
 

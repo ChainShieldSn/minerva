@@ -29,8 +29,8 @@ Minerva has probabilistic finality. Guidance used by the project's own services:
 | Context | Confirmations |
 |---|---|
 | Wallet display | 1 block shows the transaction; the explorer shows the depth |
-| Bridge fast lane (releases up to 1,000 MRV) | 3 Minerva blocks |
-| Bridge standard lane | 12 Minerva blocks on the mainnet relayer today; the relayer re-reads the source receipt immediately before paying |
+| Bridge fast lane (releases up to 1,000 MRV) | closed for Minerva to Robinhood Chain while mining is concentrated; Robinhood Chain to Minerva still uses it |
+| Bridge standard lane | 360 Minerva blocks (about an hour) on the mainnet relayer since 6 December 2026, raised from 12 because one miner holds most of the hashrate; the relayer re-reads the source receipt immediately before paying |
 | Exchanges and custodians | choose by value, as on any Proof-of-Work chain |
 
 ## Mining status over RPC
