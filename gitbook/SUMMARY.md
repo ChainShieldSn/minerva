@@ -7,6 +7,7 @@
 * [Networks and endpoints](introduction/networks.md)
 * [MRV and supply](introduction/mrv-token.md)
 * [The security claim](introduction/security-claim.md)
+* [Bug bounty](introduction/bug-bounty.md)
 
 ## Use Minerva
 
